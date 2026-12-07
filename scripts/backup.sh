@@ -35,7 +35,9 @@ for agent in bramble eric; do
     "$backup/$agent/profile/skills/"
 
   step="mirroring $agent vault"
-  rsync -aH --safe-links --delete-delay --rsync-path="$remote_rsync" \
+  rsync -aH --safe-links --delete-delay \
+    --exclude='.*.sw?' \
+    --rsync-path="$remote_rsync" \
     "netcup:/vault/$agent/" \
     "$backup/$agent/vault/"
 done
